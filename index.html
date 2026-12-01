@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>DINKA Milk & Dairy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=optional" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-screen" aria-live="polite">
+      <div class="auth-loading">
+        <img src="logo.png" alt="" />
+        <p>DINKA लोड हो रहा है…</p>
+      </div>
+    </main>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="logo.png" alt="DINKA logo" />
+          </div>
+          <div class="brand-copy">
+            <h1>DINKA</h1>
+            <small>दूध एवं डेयरी प्रबंधन</small>
+          </div>
+        </div>
+
+        <p class="nav-heading">मुख्य मेनू</p>
+        <nav class="main-nav" id="main-nav" aria-label="मुख्य नेविगेशन"></nav>
+        <div class="account-bar">
+          <button class="account-avatar" id="account-avatar" type="button" data-auth-action="logout-menu" aria-label="अकाउंट विकल्प" title="अकाउंट विकल्प">D</button>
+          <div class="account-copy">
+            <strong id="account-name">उपयोगकर्ता</strong>
+            <small id="account-identifier"></small>
+          </div>
+          <button class="account-logout" type="button" data-auth-action="logout" aria-label="लॉग आउट" title="लॉग आउट">लॉगआउट</button>
+          <div class="account-menu" id="account-menu" hidden>
+            <button type="button" data-auth-action="logout">लॉगआउट</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div id="page-content"></div>
+      </main>
+    </div>
+
+    <input id="import-file" type="file" accept="application/json" hidden />
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="firebase-config.js?v=3" defer></script>
+    <script src="auth.js?v=3" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

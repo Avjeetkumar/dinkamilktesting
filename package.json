@@ -1,0 +1,10 @@
+{
+  "name": "dinka-milk-dairy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DINKA Milk & Dairy Management Software",
+  "scripts": {
+    "check": "node --check auth.js && node --check app.js && node --test",
+    "test": "node --test"
+  }
+}

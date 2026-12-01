@@ -1,0 +1,13 @@
+.env
+.env.*
+data/
+dist/
+node_modules/
+.vercel/
+.vscode/
+test/
+scripts/
+README.md
+package.json
+package-lock.json
+*.zip
