@@ -75,6 +75,12 @@
             ${isSignup ? `<p class="auth-switch">पहले से अकाउंट है? <button type="button" data-auth-action="login">लॉगिन करें</button></p>` :
               isForgot ? `<p class="auth-switch"><button type="button" data-auth-action="login">← लॉगिन पर वापस जाएँ</button></p>` :
               `<p class="auth-switch">नए यूज़र हैं? <button type="button" data-auth-action="signup">अकाउंट बनाएँ</button></p>`}
+            ${!isSignup && !isForgot ? `
+              <nav class="auth-legal-nav" aria-label="Legal information">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+              </nav>
+            ` : ''}
           </div>
         </div>
       </section>`;

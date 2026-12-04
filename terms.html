@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b77">
+  <meta name="description" content="Read DINKA's Terms of Service to understand the rules, responsibilities, pricing, data storage, and conditions for using our Milk & Dairy Business Management Software.">
+  <title>DINKA Terms of Service | काम भी, विश्वास भी</title>
+  <link rel="canonical" href="https://dinkamilk.com/terms.html">
+  <style>
+    :root {
+      --dinka-navy: #073b77;
+      --dinka-blue: #0877c9;
+      --dinka-cyan: #1aaee8;
+      --dinka-pale: #edf8fd;
+      --dinka-line: #cfe3ef;
+      --ink: #15304a;
+      --muted: #5c7184;
+      --white: #ffffff;
+      --shadow: 0 16px 40px rgba(7, 59, 119, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(26, 174, 232, 0.035) 25%, transparent 25%) 0 0 / 32px 32px,
+        #f7fbfd;
+      font-family: Arial, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--dinka-blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: var(--dinka-navy); }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(26, 174, 232, 0.38);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 0 0 8px 8px;
+      color: var(--white);
+      background: var(--dinka-navy);
+      font-weight: 700;
+    }
+
+    .skip-link:focus { top: 0; color: var(--white); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(7, 59, 119, 0.10);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 18px rgba(7, 59, 119, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      min-height: 92px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand:hover { color: inherit; }
+
+    .brand-logo {
+      width: 92px;
+      height: 92px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      color: var(--dinka-navy);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-tagline {
+      margin-top: 5px;
+      color: var(--dinka-cyan);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border-radius: 8px;
+      color: var(--dinka-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .header-nav a:hover {
+      background: var(--dinka-pale);
+      color: var(--dinka-blue);
+    }
+
+    .header-nav .current {
+      border: 1px solid var(--dinka-line);
+      background: var(--dinka-pale);
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 820px);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 136px;
+      border: 1px solid var(--dinka-line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toc summary { display: none; }
+
+    .toc-title {
+      margin: 0;
+      padding: 18px 20px 12px;
+      color: var(--dinka-navy);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding: 0 10px 12px;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: center;
+      min-height: 42px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      color: var(--dinka-cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--dinka-navy);
+      background: var(--dinka-pale);
+    }
+
+    .toc a.active { box-shadow: inset 3px 0 0 var(--dinka-cyan); }
+
+    main { min-width: 0; }
+
+    .policy-card {
+      border: 1px solid var(--dinka-line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .policy-hero {
+      padding: 44px 52px 36px;
+      border-bottom: 1px solid var(--dinka-line);
+      background:
+        linear-gradient(135deg, rgba(26, 174, 232, 0.09), transparent 55%),
+        var(--white);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--dinka-cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--dinka-navy);
+      font-size: clamp(2.25rem, 5vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .updated {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--dinka-navy);
+      font-weight: 700;
+    }
+
+    .policy-intro {
+      margin: 20px 0 0;
+      max-width: 680px;
+      color: #405a70;
+      font-size: 1.02rem;
+    }
+
+    .policy-intro strong { color: var(--dinka-navy); }
+
+    .policy-content { padding: 12px 52px 52px; }
+
+    .policy-section {
+      padding-top: 38px;
+      scroll-margin-top: 116px;
+    }
+
+    .policy-section + .policy-section {
+      margin-top: 38px;
+      border-top: 1px solid #edf2f5;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--dinka-navy);
+      font-size: clamp(1.42rem, 3vw, 1.85rem);
+      line-height: 1.25;
+    }
+
+    p { margin: 0 0 14px; }
+
+    ul {
+      margin: 10px 0 18px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+      padding-left: 4px;
+    }
+
+    li::marker { color: var(--dinka-cyan); }
+
+    .notice {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--dinka-cyan);
+      border-radius: 0 8px 8px 0;
+      background: var(--dinka-pale);
+      color: #365267;
+    }
+
+    .contact-card {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid var(--dinka-line);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--dinka-pale), var(--white));
+    }
+
+    .contact-card p { margin: 4px 0; }
+    .contact-card strong { color: var(--dinka-navy); }
+
+    .site-footer {
+      border-top: 5px solid var(--dinka-cyan);
+      color: #dcecf7;
+      background: var(--dinka-navy);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 38px 24px 28px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .footer-logo {
+      width: 170px;
+      max-height: 170px;
+      display: block;
+      object-fit: contain;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .footer-content {
+      min-width: 0;
+    }
+
+    .footer-tagline {
+      margin: 0 0 14px;
+      color: var(--white);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a,
+    .footer-email { color: #bfe9fb; }
+
+    .footer-links a {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copyright {
+      margin: 0;
+      color: #aec5d6;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .header-inner { min-height: 82px; padding: 6px 18px; }
+      .brand-logo { width: 70px; height: 70px; }
+      .brand-name { font-size: 1.12rem; }
+      .brand-tagline { font-size: 0.82rem; }
+      .header-nav a { min-height: 40px; }
+
+      .page-shell {
+        display: block;
+        padding: 24px 18px 44px;
+      }
+
+      .toc {
+        position: static;
+        margin-bottom: 18px;
+      }
+
+      .toc summary {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        color: var(--dinka-navy);
+        font-weight: 800;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .toc summary::-webkit-details-marker { display: none; }
+      .toc summary::after { content: "+"; color: var(--dinka-cyan); font-size: 1.25rem; }
+      .toc[open] summary::after { content: "−"; }
+      .toc-title { display: none; }
+
+      .toc ol {
+        max-height: 340px;
+        overflow-y: auto;
+        border-top: 1px solid var(--dinka-line);
+      }
+
+      .policy-hero { padding: 34px 28px 28px; }
+      .policy-content { padding: 8px 28px 40px; }
+      .policy-section { scroll-margin-top: 98px; }
+      html { scroll-padding-top: 98px; }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px 12px;
+      }
+
+      .brand { gap: 8px; }
+      .brand-logo { width: 58px; height: 58px; }
+      .brand-copy { max-width: 130px; }
+      .brand-name { font-size: 1rem; }
+      .brand-tagline { font-size: 0.72rem; }
+      .header-nav a { max-width: 112px; padding: 8px; text-align: center; line-height: 1.2; }
+      .header-nav { width: 100%; justify-content: center; }
+      html { scroll-padding-top: 132px; }
+      .page-shell { padding: 16px 12px 34px; }
+      .policy-card { border-radius: 12px; }
+      .policy-hero { padding: 28px 20px 24px; }
+      h1 { font-size: 2.15rem; }
+      .policy-intro { font-size: 0.96rem; }
+      .policy-content { padding: 4px 20px 32px; }
+      .policy-section { padding-top: 30px; }
+      .policy-section + .policy-section { margin-top: 30px; }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .footer-logo { width: 140px; max-height: 140px; margin: 0 auto; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to terms content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="DINKA brand identity">
+        <img class="brand-logo" src="/logo.png" alt="DINKA - काम भी, विश्वास भी" width="640" height="708">
+        <span class="brand-copy">
+          <span class="brand-name">DINKA</span>
+          <span class="brand-tagline">काम भी, विश्वास भी</span>
+        </span>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a class="current" href="terms.html" aria-current="page">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <details class="toc" id="terms-toc" open>
+      <summary>Table of Contents</summary>
+      <h2 class="toc-title">Table of Contents</h2>
+      <ol>
+        <li><a href="#about-dinka">About DINKA</a></li>
+        <li><a href="#eligibility-account">Eligibility and User Account</a></li>
+        <li><a href="#registration-login">Account Registration and Login</a></li>
+        <li><a href="#pricing-paid-services">Pricing and Future Paid Services</a></li>
+        <li><a href="#permitted-use">Permitted Use of the Software</a></li>
+        <li><a href="#user-responsibilities">User Responsibilities</a></li>
+        <li><a href="#data-storage-backup">Data Storage and Backup</a></li>
+        <li><a href="#availability-changes">Software Availability and Changes</a></li>
+        <li><a href="#accuracy-decisions">Accuracy and Business Decisions</a></li>
+        <li><a href="#intellectual-property">Intellectual Property</a></li>
+        <li><a href="#suspension-liability">Suspension, Termination and Limitation of Liability</a></li>
+        <li><a href="#governing-law">Governing Law and Dispute Resolution</a></li>
+        <li><a href="#updates-contact">Updates to These Terms and Contact Information</a></li>
+      </ol>
+    </details>
+
+    <main id="main-content">
+      <article class="policy-card" aria-labelledby="terms-title">
+        <header class="policy-hero">
+          <p class="eyebrow">Legal information</p>
+          <h1 id="terms-title">Terms of Service</h1>
+          <p class="subtitle">Please read these Terms of Service carefully before using DINKA's Milk &amp; Dairy Business Management Software.</p>
+          <p class="updated"><strong>Last Updated:</strong> 4 December 2026</p>
+          <div class="policy-intro">
+            <p><strong>Welcome to DINKA.</strong></p>
+            <p>These Terms of Service govern your access to and use of the DINKA website and Milk &amp; Dairy Business Management Software.</p>
+            <p>By creating an account, accessing, or using DINKA, you acknowledge that you have read and understood these Terms and agree to follow them. If you do not agree with these Terms, please do not use the software.</p>
+            <p>These Terms should be read together with our <a href="privacy-policy.html">Privacy Policy</a>, which explains how information is collected, used, and stored.</p>
+          </div>
+          <p class="notice"><strong>Publication notice:</strong> This is a draft that should be reviewed by a qualified legal professional before publication, particularly for applicable Indian laws and consumer rights.</p>
+        </header>
+
+        <div class="policy-content">
+          <section class="policy-section" id="about-dinka" aria-labelledby="about-heading">
+            <h2 id="about-heading">1. About DINKA</h2>
+            <p>DINKA is a Milk &amp; Dairy Business Management Software designed to help dairy businesses organize and manage their everyday business activities.</p>
+            <p>The currently available features include:</p>
+            <ul>
+              <li>Customer Management</li>
+              <li>Milk Delivery Management</li>
+              <li>Customer Accounts and Payment Records</li>
+              <li>Business Expenses</li>
+              <li>Business Reports</li>
+            </ul>
+            <p>DINKA aims to make everyday dairy business management easier, more organized, and more convenient.</p>
+            <p>The available features may change, improve, or expand over time.</p>
+            <p>DINKA currently provides software tools for managing business records. It does not directly operate, manage, or control the user's dairy business.</p>
+          </section>
+
+          <section class="policy-section" id="eligibility-account" aria-labelledby="eligibility-heading">
+            <h2 id="eligibility-heading">2. Eligibility and User Account</h2>
+            <p>Users must provide accurate information when creating an account and using DINKA.</p>
+            <p>You must have the legal capacity to agree to these Terms under applicable law.</p>
+            <p>If you are using DINKA on behalf of a business or organization, you confirm that you have the necessary authority to use the software on its behalf.</p>
+            <p>You are responsible for:</p>
+            <ul>
+              <li>Providing accurate account information.</li>
+              <li>Keeping your login credentials secure.</li>
+              <li>Preventing unauthorized access to your account.</li>
+              <li>All activities performed through your account, to the extent permitted by applicable law.</li>
+            </ul>
+            <p>You should notify DINKA if you become aware of unauthorized access or suspicious account activity.</p>
+          </section>
+
+          <section class="policy-section" id="registration-login" aria-labelledby="registration-heading">
+            <h2 id="registration-heading">3. Account Registration and Login</h2>
+            <p>DINKA currently supports account access through:</p>
+            <ul>
+              <li>Google Sign-In.</li>
+              <li>Email and Password authentication.</li>
+            </ul>
+            <p>Account authentication is handled through Firebase Authentication.</p>
+            <p>Users must use their own authorized login credentials.</p>
+            <p>You must not:</p>
+            <ul>
+              <li>Use another person's account without permission.</li>
+              <li>Share account access in a way that compromises account security.</li>
+              <li>Attempt to bypass authentication mechanisms.</li>
+              <li>Provide false or misleading account information.</li>
+            </ul>
+            <p>DINKA may rely on third-party authentication services to provide account access.</p>
+            <p>Your use of Google Sign-In is also subject to Google's applicable terms and policies.</p>
+          </section>
+
+          <section class="policy-section" id="pricing-paid-services" aria-labelledby="pricing-heading">
+            <h2 id="pricing-heading">4. Pricing and Future Paid Services</h2>
+            <p>DINKA currently provides its Milk &amp; Dairy Business Management Software free of charge.</p>
+            <p>Users are not required to pay any subscription fee or usage fee for the currently available software features.</p>
+            <p>In the future, DINKA may introduce additional services such as:</p>
+            <ul>
+              <li>Cloud Backup.</li>
+              <li>Data Synchronization across devices.</li>
+              <li>Other enhanced software features.</li>
+            </ul>
+            <p>Some of these additional services may be offered through optional paid subscription plans.</p>
+            <p>Any future paid plans, including their features, pricing, billing conditions, and applicable terms, will be communicated to users in advance.</p>
+            <p>Users will not be automatically enrolled in any paid subscription without their consent.</p>
+            <p>The availability of future paid services is not guaranteed and may depend on DINKA's business and technical decisions.</p>
+          </section>
+
+          <section class="policy-section" id="permitted-use" aria-labelledby="permitted-heading">
+            <h2 id="permitted-heading">5. Permitted Use of the Software</h2>
+            <p>You may use DINKA only for lawful business-management purposes and in accordance with these Terms.</p>
+            <p>You agree not to:</p>
+            <ul>
+              <li>Use the software for illegal activities.</li>
+              <li>Attempt to gain unauthorized access to DINKA or its systems.</li>
+              <li>Disrupt, damage, or interfere with the software.</li>
+              <li>Attempt to introduce malicious code, viruses, or harmful programs.</li>
+              <li>Reverse engineer, copy, or modify the software except where permitted by applicable law.</li>
+              <li>Misuse the platform in a way that negatively affects other users or the service.</li>
+              <li>Use DINKA to store or manage unlawful content.</li>
+            </ul>
+            <p>You must use the software responsibly and in accordance with applicable laws.</p>
+          </section>
+
+          <section class="policy-section" id="user-responsibilities" aria-labelledby="responsibilities-heading">
+            <h2 id="responsibilities-heading">6. User Responsibilities</h2>
+            <p>DINKA provides tools to help users organize their business records.</p>
+            <p>Users are responsible for the information they enter into the software.</p>
+            <p>This includes:</p>
+            <ul>
+              <li>Customer names and contact details.</li>
+              <li>Milk delivery quantities and daily delivery records.</li>
+              <li>Milk rates and pricing information.</li>
+              <li>Customer account and payment records.</li>
+              <li>Business expenses.</li>
+              <li>Other business-related information.</li>
+            </ul>
+            <p>You are responsible for ensuring that the information you enter is accurate, complete, and updated.</p>
+            <p>DINKA does not independently verify the accuracy of business records entered by users.</p>
+            <p>You must also ensure that you have the necessary permission or lawful basis to enter and manage information belonging to your customers or other individuals.</p>
+            <p>You are responsible for complying with applicable laws when collecting and using such information.</p>
+          </section>
+
+          <section class="policy-section" id="data-storage-backup" aria-labelledby="storage-heading">
+            <h2 id="storage-heading">7. Data Storage and Backup</h2>
+            <p>DINKA currently uses Firebase Authentication for account authentication and identity management.</p>
+            <p>Business information entered into the current version of the software is stored locally in the user's browser using IndexedDB.</p>
+            <p>This means:</p>
+            <ul>
+              <li>Business records are stored in the browser and device where they are created.</li>
+              <li>Logging into the same account on another browser or device does not automatically transfer locally stored business records.</li>
+              <li>Clearing browser data, resetting the browser, uninstalling or changing the browser, or certain device-related issues may make locally stored records unavailable or permanently remove them.</li>
+              <li>Local browser storage is not the same as cloud storage or automatic cloud backup.</li>
+            </ul>
+            <p>DINKA currently does not provide automatic cloud backup or automatic cross-device synchronization for these locally stored business records.</p>
+            <p>Users are responsible for maintaining appropriate backups of their important business information.</p>
+            <p>DINKA recommends taking suitable precautions to avoid accidental loss of important business records.</p>
+            <p>Future cloud backup or synchronization services may be introduced separately and may have their own applicable terms.</p>
+          </section>
+
+          <section class="policy-section" id="availability-changes" aria-labelledby="availability-heading">
+            <h2 id="availability-heading">8. Software Availability and Changes</h2>
+            <p>DINKA aims to provide a useful and reliable software experience.</p>
+            <p>However, we do not guarantee that the website or software will always be available without interruptions, delays, errors, or technical issues.</p>
+            <p>The software may occasionally become unavailable due to:</p>
+            <ul>
+              <li>Maintenance.</li>
+              <li>Technical problems.</li>
+              <li>Hosting or network-related issues.</li>
+              <li>Security-related updates.</li>
+              <li>Software improvements or changes.</li>
+              <li>Circumstances beyond our reasonable control.</li>
+            </ul>
+            <p>DINKA reserves the right to modify, improve, update, or discontinue particular features when necessary, subject to applicable law.</p>
+            <p>We may also introduce new features or services in the future.</p>
+          </section>
+
+          <section class="policy-section" id="accuracy-decisions" aria-labelledby="accuracy-heading">
+            <h2 id="accuracy-heading">9. Accuracy and Business Decisions</h2>
+            <p>DINKA is a business record-management tool.</p>
+            <p>It helps users organize customer information, milk delivery records, payment records, expenses, and business reports.</p>
+            <p>However, DINKA does not guarantee:</p>
+            <ul>
+              <li>That all information entered by users is accurate.</li>
+              <li>That business reports will always reflect the actual financial position of a business.</li>
+              <li>That the software will prevent every possible human or technical error.</li>
+              <li>Any specific business income, revenue, profit, or growth.</li>
+            </ul>
+            <p>Users must independently review and verify their business records before making important financial or operational decisions.</p>
+            <p>DINKA does not replace professional accounting, tax, legal, or financial advice.</p>
+          </section>
+
+          <section class="policy-section" id="intellectual-property" aria-labelledby="property-heading">
+            <h2 id="property-heading">10. Intellectual Property</h2>
+            <p>The DINKA brand name, logo, website design, software interface, original content, and other related materials are owned by DINKA or used with appropriate authorization.</p>
+            <p>You may use the software for its intended purposes, but you may not copy, reproduce, distribute, modify, sell, or commercially exploit DINKA's protected materials without prior authorization, except where permitted by applicable law.</p>
+            <p>All rights not expressly granted to users remain with their respective owners.</p>
+          </section>
+
+          <section class="policy-section" id="suspension-liability" aria-labelledby="liability-heading">
+            <h2 id="liability-heading">11. Suspension, Termination and Limitation of Liability</h2>
+            <p>DINKA may restrict, suspend, or terminate access to the software where reasonably necessary, including in cases of:</p>
+            <ul>
+              <li>Violation of these Terms.</li>
+              <li>Unauthorized or harmful use.</li>
+              <li>Suspected fraudulent or illegal activities.</li>
+              <li>Security risks.</li>
+              <li>Requirements under applicable law.</li>
+            </ul>
+            <p>Where reasonably possible and appropriate, users may be informed before significant access restrictions are applied.</p>
+            <p>DINKA is provided as a software service for business record management.</p>
+            <p>To the extent permitted by applicable law, DINKA will not be responsible for indirect or consequential losses arising from the use or inability to use the software.</p>
+            <p>This may include losses resulting from:</p>
+            <ul>
+              <li>Incorrect information entered by users.</li>
+              <li>User-side device or browser problems.</li>
+              <li>Loss of locally stored business records.</li>
+              <li>Unauthorized access resulting from compromised user credentials.</li>
+              <li>Network, hosting, or third-party service interruptions.</li>
+            </ul>
+            <p>Nothing in these Terms excludes or limits any liability or user rights that cannot legally be excluded or limited under applicable law.</p>
+            <p>Users are responsible for maintaining suitable backups of important business information.</p>
+          </section>
+
+          <section class="policy-section" id="governing-law" aria-labelledby="law-heading">
+            <h2 id="law-heading">12. Governing Law and Dispute Resolution</h2>
+            <p>These Terms of Service shall be governed by and interpreted in accordance with the applicable laws of India.</p>
+            <p>Any disputes relating to the use of DINKA shall be addressed in accordance with applicable Indian laws.</p>
+            <p>The parties should make reasonable efforts to resolve disputes through communication before pursuing formal legal remedies.</p>
+            <p>Nothing in this section limits any rights or remedies available under applicable law.</p>
+          </section>
+
+          <section class="policy-section" id="updates-contact" aria-labelledby="updates-heading">
+            <h2 id="updates-heading">13. Updates to These Terms and Contact Information</h2>
+            <p>DINKA may update these Terms of Service from time to time to reflect:</p>
+            <ul>
+              <li>Changes in software features.</li>
+              <li>New services or functionality.</li>
+              <li>Changes in business practices.</li>
+              <li>Legal or regulatory requirements.</li>
+              <li>Other necessary updates.</li>
+            </ul>
+            <p>The updated Terms will be published on this webpage along with a revised Last Updated date.</p>
+            <p>Users are encouraged to review this page periodically.</p>
+
+            <h2>Contact Us</h2>
+            <p>If you have any questions, concerns, or requests regarding these Terms of Service or the use of DINKA, please contact us:</p>
+            <div class="contact-card">
+              <p><strong>Email:</strong> <a href="mailto:dinkamilksupport7542@gmail.com">dinkamilksupport7542@gmail.com</a></p>
+              <p><strong>Website:</strong> <a href="https://dinkamilk.com">https://dinkamilk.com</a></p>
+              <p><strong>DINKA</strong><br>काम भी, विश्वास भी.</p>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img class="footer-logo" src="/logo.png" alt="DINKA" width="640" height="708">
+      <div class="footer-content">
+        <p class="footer-tagline">काम भी, विश्वास भी.</p>
+        <nav class="footer-links" aria-label="Legal navigation">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a class="footer-email" href="mailto:dinkamilksupport7542@gmail.com">dinkamilksupport7542@gmail.com</a>
+        </nav>
+        <p class="copyright">&copy; <span id="current-year">2026</span> DINKA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="legal-pages.js" defer></script>
+</body>
+</html>

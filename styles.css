@@ -3048,6 +3048,32 @@ textarea.form-note {
   text-decoration: underline;
 }
 
+.auth-legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e8edf3;
+  font-size: 0.76rem;
+}
+
+.auth-legal-nav a {
+  color: var(--primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-legal-nav a:hover {
+  text-decoration: underline;
+}
+
+.auth-legal-nav a:focus-visible {
+  outline: 2px solid rgba(8, 102, 255, 0.5);
+  outline-offset: 3px;
+}
+
 .auth-forgot {
   margin: 0.7rem 0 0;
   text-align: right;
