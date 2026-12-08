@@ -95,8 +95,9 @@ textarea {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
   border-radius: 12px;
   display: grid;
   place-items: center;
@@ -112,6 +113,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
 }
 
 .brand-copy {
@@ -136,6 +138,21 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+}
+
+.legal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legal-nav .nav-item {
+  min-height: 38px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  text-decoration: none;
 }
 
 .nav-item {
@@ -1237,6 +1254,11 @@ textarea.form-note {
   }
 
   .main-nav {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+
+  .legal-nav {
+    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 
@@ -2676,9 +2698,10 @@ textarea.form-note {
 }
 
 .auth-loading img {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
+  object-position: center;
   border-radius: 16px;
 }
 
@@ -2731,8 +2754,8 @@ textarea.form-note {
 .auth-brand img,
 .admin-brand img,
 .auth-mobile-brand img {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   padding: 3px;
   border-radius: 14px;
   background: #fff;
@@ -2829,6 +2852,24 @@ textarea.form-note {
   color: #5cc5ff;
 }
 
+.auth-legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.76rem;
+}
+
+.auth-legal-nav a {
+  color: #1768d4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-legal-nav a:hover {
+  text-decoration: underline;
+}
+
 .auth-form-panel {
   display: grid;
   place-items: center;
@@ -2883,12 +2924,6 @@ textarea.form-note {
   line-height: 1.6;
 }
 
-.auth-message.success {
-  border-color: #b7e4ca;
-  background: #f0fbf4;
-  color: #26734d;
-}
-
 .google-button {
   min-height: 49px;
   display: flex;
@@ -2932,38 +2967,6 @@ textarea.form-note {
   flex: 1;
   height: 1px;
   background: #e8edf3;
-}
-
-.auth-method-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
-  margin: 0 0 1rem;
-  padding: 0.25rem;
-  border-radius: 12px;
-  background: #f1f5fa;
-}
-
-.auth-method-tabs button {
-  min-height: 40px;
-  border-radius: 9px;
-  background: transparent;
-  color: #718198;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.auth-method-tabs button.active {
-  background: #fff;
-  color: var(--primary-strong);
-  box-shadow: 0 2px 7px rgba(33, 60, 92, 0.1);
-}
-
-.auth-method-tabs button:focus-visible,
-.auth-switch button:focus-visible,
-.auth-forgot button:focus-visible {
-  outline: 2px solid rgba(8, 102, 255, 0.5);
-  outline-offset: 2px;
 }
 
 .auth-form {
@@ -3048,49 +3051,6 @@ textarea.form-note {
   text-decoration: underline;
 }
 
-.auth-legal-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem 1rem;
-  margin-top: 1rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid #e8edf3;
-  font-size: 0.76rem;
-}
-
-.auth-legal-nav a {
-  color: var(--primary-strong);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.auth-legal-nav a:hover {
-  text-decoration: underline;
-}
-
-.auth-legal-nav a:focus-visible {
-  outline: 2px solid rgba(8, 102, 255, 0.5);
-  outline-offset: 3px;
-}
-
-.auth-forgot {
-  margin: 0.7rem 0 0;
-  text-align: right;
-  font-size: 0.78rem;
-}
-
-.auth-forgot button {
-  padding: 0.2rem 0;
-  background: transparent;
-  color: var(--primary-strong);
-  font-weight: 700;
-}
-
-.auth-forgot button:hover {
-  text-decoration: underline;
-}
-
 .auth-footnote {
   margin: 1.6rem 0 0;
   color: #99a5b4;
@@ -3100,7 +3060,6 @@ textarea.form-note {
 }
 
 .account-bar {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -3147,10 +3106,9 @@ textarea.form-note {
 }
 
 .account-logout {
-  min-width: 34px;
+  width: 34px;
   height: 34px;
-  flex: 0 0 auto;
-  padding: 0 0.55rem;
+  flex: 0 0 34px;
   border: 1px solid rgba(255, 255, 255, 0.11);
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.78);
@@ -3160,33 +3118,6 @@ textarea.form-note {
 .account-logout:hover {
   background: rgba(255, 255, 255, 0.13);
   color: #fff;
-}
-
-.account-menu {
-  position: absolute;
-  right: 0.25rem;
-  bottom: calc(100% + 0.35rem);
-  min-width: 130px;
-  padding: 0.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  background: #17294a;
-  box-shadow: 0 10px 25px rgba(2, 12, 32, 0.28);
-}
-
-.account-menu button {
-  width: 100%;
-  min-height: 38px;
-  border-radius: 8px;
-  background: transparent;
-  color: #fff;
-  text-align: left;
-  padding: 0.5rem 0.65rem;
-  font-weight: 700;
-}
-
-.account-menu button:hover {
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .admin-shell {

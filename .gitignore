@@ -1,7 +1,4 @@
-dist/
 data/
-node_modules/
-.vercel/
 .env
 .env.*
-*.zip
+!.env.example

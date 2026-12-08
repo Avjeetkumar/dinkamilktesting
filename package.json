@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "DINKA Milk & Dairy Management Software",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
-    "check": "node --check auth.js && node --check app.js && node --test",
+    "start": "node --env-file-if-exists=.env server.js",
+    "start:production": "node --env-file-if-exists=.env server.js",
+    "check": "node --check server.js && node --check auth.js && node --check app.js && node --test",
     "test": "node --test"
   }
 }
