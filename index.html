@@ -4,75 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
-    <meta name="description" content="DINKA Milk &amp; Dairy is a simple and secure dairy business management software to manage customers, daily milk deliveries, customer accounts, payments, business expenses and reports." />
-    <title>DINKA Milk &amp; Dairy – Dairy Business Management Software</title>
-    <link rel="canonical" href="https://dinkamilk.com/" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="DINKA Milk &amp; Dairy – Dairy Business Management Software" />
-    <meta property="og:description" content="DINKA Milk &amp; Dairy is a simple and secure dairy business management software to manage customers, daily milk deliveries, customer accounts, payments, business expenses and reports." />
-    <meta property="og:image" content="https://dinkamilk.com/logo.png" />
-    <meta property="og:image:alt" content="DINKA Milk &amp; Dairy logo" />
-    <meta property="og:url" content="https://dinkamilk.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DINKA Milk &amp; Dairy" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="DINKA Milk &amp; Dairy – Dairy Business Management Software" />
-    <meta name="twitter:description" content="DINKA Milk &amp; Dairy is a simple and secure dairy business management software to manage customers, daily milk deliveries, customer accounts, payments, business expenses and reports." />
-    <meta name="twitter:image" content="https://dinkamilk.com/logo.png" />
-    <meta name="twitter:image:alt" content="DINKA Milk &amp; Dairy logo" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://dinkamilk.com/#organization",
-            "name": "DINKA",
-            "alternateName": "DINKA Milk & Dairy",
-            "slogan": "काम भी, विश्वास भी",
-            "url": "https://dinkamilk.com/",
-            "logo": "https://dinkamilk.com/logo.png"
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://dinkamilk.com/#website",
-            "name": "DINKA Milk & Dairy",
-            "alternateName": "DINKA",
-            "url": "https://dinkamilk.com/",
-            "publisher": { "@id": "https://dinkamilk.com/#organization" }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "name": "DINKA",
-            "alternateName": "DINKA Milk & Dairy",
-            "url": "https://dinkamilk.com/",
-            "image": "https://dinkamilk.com/logo.png",
-            "description": "Dairy business management software for managing customers, daily milk deliveries, customer accounts, payments, business expenses and reports.",
-            "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Web",
-            "publisher": { "@id": "https://dinkamilk.com/#organization" }
-          }
-        ]
-      }
-    </script>
+    <title>DINKA Milk & Dairy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=optional" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <main id="auth-screen" class="auth-screen" aria-live="polite">
       <div class="auth-loading">
         <img src="logo.png" alt="" />
         <p>DINKA लोड हो रहा है…</p>
-        <nav class="auth-legal-nav" aria-label="Legal information">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-        </nav>
       </div>
     </main>
 
@@ -90,17 +32,16 @@
 
         <p class="nav-heading">मुख्य मेनू</p>
         <nav class="main-nav" id="main-nav" aria-label="मुख्य नेविगेशन"></nav>
-        <nav class="legal-nav" aria-label="कानूनी जानकारी">
-          <a class="nav-item" href="privacy-policy.html">Privacy Policy</a>
-          <a class="nav-item" href="terms.html">Terms of Service</a>
-        </nav>
         <div class="account-bar">
-          <div class="account-avatar" id="account-avatar">D</div>
+          <button class="account-avatar" id="account-avatar" type="button" data-auth-action="logout-menu" aria-label="अकाउंट विकल्प" title="अकाउंट विकल्प">D</button>
           <div class="account-copy">
             <strong id="account-name">उपयोगकर्ता</strong>
             <small id="account-identifier"></small>
           </div>
-          <button class="account-logout" type="button" data-auth-action="logout" aria-label="लॉग आउट" title="लॉग आउट">↪</button>
+          <button class="account-logout" type="button" data-auth-action="logout" aria-label="लॉग आउट" title="लॉग आउट">लॉगआउट</button>
+          <div class="account-menu" id="account-menu" hidden>
+            <button type="button" data-auth-action="logout">लॉगआउट</button>
+          </div>
         </div>
       </aside>
 
@@ -112,7 +53,8 @@
     <input id="import-file" type="file" accept="application/json" hidden />
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="auth.js" defer></script>
+    <script src="firebase-config.js?v=3" defer></script>
+    <script src="auth.js?v=4" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

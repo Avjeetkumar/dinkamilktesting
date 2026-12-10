@@ -1440,6 +1440,8 @@ function getCustomerLedgerRows(customerId, fromDate = '', toDate = '') {
     const amount = record.amount !== null && record.amount !== undefined
       ? Number(record.amount)
       : Number((delivered * rate).toFixed(2));
+    const rowStatus = record.status || (delivered > 0 ? 'delivered' : 'pending');
+    if (rowStatus !== 'delivered') return;
     rows.push({
       id: record.id,
       date: record.date,
@@ -1448,7 +1450,7 @@ function getCustomerLedgerRows(customerId, fromDate = '', toDate = '') {
       delivered,
       rate,
       amount,
-      status: record.status || 'pending',
+      status: rowStatus,
       deliveryTime: record.deliveryTime || '',
       note: record.note || ''
     });
@@ -1459,6 +1461,8 @@ function getCustomerLedgerRows(customerId, fromDate = '', toDate = '') {
     if (deliveryKeys.has(key)) return;
     const delivered = Number(entry.litres || 0);
     const rate = Number(entry.rate || 0);
+    const rowStatus = entry.status || (delivered > 0 ? 'delivered' : 'pending');
+    if (rowStatus !== 'delivered') return;
     rows.push({
       id: entry.id,
       date: entry.date,
@@ -1467,7 +1471,7 @@ function getCustomerLedgerRows(customerId, fromDate = '', toDate = '') {
       delivered,
       rate,
       amount: Number(entry.amount !== undefined ? entry.amount : delivered * rate),
-      status: entry.status || (delivered > 0 ? 'delivered' : 'pending'),
+      status: rowStatus,
       deliveryTime: entry.deliveryTime || '',
       note: entry.note || ''
     });
@@ -2637,7 +2641,7 @@ function calculateBusinessReport(filters = {}) {
   const customerPeriodSales = new Map();
   customers.forEach((customer) => {
     const ledgerRows = getCustomerLedgerRows(customer.id, fromDate, toDate)
-      .filter((row) => row.status === 'delivered' || (row.status !== 'missed' && row.status !== 'not-taken' && Number(row.delivered || 0) > 0));
+      .filter((row) => row.status === 'delivered' && Number(row.delivered || 0) > 0);
     const customerSales = sumBy(ledgerRows, 'amount');
     customerPeriodSales.set(customer.id, customerSales);
     totalSales += customerSales;
@@ -2675,8 +2679,7 @@ function calculateBusinessReport(filters = {}) {
       customerIds.has(record.customerId)
       && record.date >= fromDate
       && record.date <= toDate
-      && record.status !== 'missed'
-      && record.status !== 'not-taken'
+      && record.status === 'delivered'
       && Number(record.litres || 0) > 0
     );
   const totalMilk = sumBy(milkRows, 'litres');
@@ -2709,7 +2712,8 @@ function calculateBusinessReport(filters = {}) {
     customerIds.has(record.customerId)
     && record.date >= fromDate
     && record.date <= toDate
-    && (record.status === 'delivered' || (record.status !== 'missed' && record.status !== 'not-taken' && Number(record.litres || 0) > 0))
+    && record.status === 'delivered'
+    && Number(record.litres || 0) > 0
   );
   const serviceRows = allServiceRecords.filter((record) =>
     customerIds.has(record.customerId) && record.date >= fromDate && record.date <= toDate
@@ -2754,7 +2758,8 @@ function calculateBusinessReport(filters = {}) {
     customerIds.has(record.customerId)
     && record.date >= previousFrom
     && record.date <= previousTo
-    && (record.status === 'delivered' || Number(record.litres || 0) > 0)
+    && record.status === 'delivered'
+    && Number(record.litres || 0) > 0
   ), 'amount');
   const currentOutstanding = sumBy(customers.map((customer) => ({
     amount: Math.max(0, calculateCustomerBalance(customer.id))
@@ -2831,9 +2836,11 @@ function getBusinessReportServiceRecords() {
     if (!record.customerId || !record.date || !record.shift) return;
     const key = `${record.customerId}|${record.date}|${record.shift}`;
     const customer = getCustomerById(record.customerId);
+    const delivered = Number(record.actualQuantity || 0);
+    const status = record.status || (delivered > 0 ? 'delivered' : 'pending');
     records.set(key, {
-      ...record, key, status: record.status || 'pending',
-      litres: Number(record.actualQuantity || 0),
+      ...record, key, status,
+      litres: delivered,
       amount: Number(record.amount ?? (Number(record.actualQuantity || 0) * Number(record.actualRate || 0))),
       customer: customer || {
         id: record.customerId, name: record.customerName || record.customerId,
@@ -2846,10 +2853,12 @@ function getBusinessReportServiceRecords() {
     const key = `${entry.customerId}|${entry.date}|${entry.shift}`;
     if (records.has(key)) return;
     const customer = getCustomerById(entry.customerId);
+    const litres = Number(entry.litres || 0);
+    const status = entry.status || (litres > 0 ? 'delivered' : 'pending');
     records.set(key, {
-      ...entry, key, status: entry.status || 'pending',
-      litres: Number(entry.litres || 0),
-      amount: Number(entry.amount ?? (Number(entry.litres || 0) * Number(entry.rate || 0))),
+      ...entry, key, status,
+      litres,
+      amount: Number(entry.amount ?? (litres * Number(entry.rate || 0))),
       customer: customer || { id: entry.customerId, name: entry.customerId, area: '', shift: entry.shift }
     });
   });
@@ -3269,12 +3278,15 @@ async function submitDeliveryRecord(form, payload) {
     record.customerId === customerId && record.date === date && record.shift === shift
   );
   const existing = duplicateRecords[0] || null;
-  const status = submittedStatus === 'pending'
-    ? (existing && existing.status !== 'pending' ? 'pending' : 'delivered')
-    : submittedStatus;
-  const actualQuantity = Number(quantityText);
+  const status = submittedStatus;
+  const submittedQuantity = Number(quantityText);
+  const actualQuantity = status === 'missed' || status === 'not-taken'
+    ? 0
+    : submittedQuantity;
   const actualRate = Number(rateText);
-  const amount = Number((actualQuantity * actualRate).toFixed(2));
+  const amount = status === 'delivered'
+    ? Number((actualQuantity * actualRate).toFixed(2))
+    : 0;
   const note = String(payload.note || '').trim();
   const submittedTime = String(payload.deliveryTime || '').trim();
   if (submittedTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(submittedTime)) {

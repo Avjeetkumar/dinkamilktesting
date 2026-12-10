@@ -482,7 +482,7 @@ test('normal delivery saves a historical snapshot without changing the milk ledg
     shift: 'morning',
     actualQuantity: '2',
     actualRate: '55',
-    status: 'pending',
+    status: 'delivered',
     deliveryTime: '',
     note: ''
   });
@@ -511,6 +511,45 @@ test('normal delivery saves a historical snapshot without changing the milk ledg
   record = readData(context, 'state.deliveryRecords[0]');
   assert.equal(record.expectedQuantity, 2);
   assert.equal(record.expectedRate, 55);
+});
+
+test('pending evening delivery is excluded from ledger and business totals', () => {
+  const context = createAppContext('2026-12-10');
+  setData(context, {
+    customers: [{
+      id: 'DINKA-C001',
+      name: 'Ajit',
+      mobile: '9102419648',
+      area: 'Parsauni',
+      status: 'active',
+      startDate: '2026-12-01',
+      schedule: 'daily',
+      shift: 'both',
+      quantity: 2,
+      rate: 60
+    }],
+    deliveryRecords: [
+      { id: 'morning', customerId: 'DINKA-C001', date: '2026-12-10', shift: 'morning', status: 'delivered', actualQuantity: 2, actualRate: 60, amount: 120 },
+      { id: 'evening', customerId: 'DINKA-C001', date: '2026-12-10', shift: 'evening', status: 'pending', actualQuantity: 0, actualRate: 60, amount: 0 }
+    ],
+    payments: []
+  });
+
+  const totals = readData(context, 'getCustomerLedgerTotals("DINKA-C001","2026-12-10","2026-12-10")');
+  assert.equal(totals.totalMilk, 2);
+  assert.equal(totals.totalBill, 120);
+  assert.equal(totals.outstanding, 120);
+  assert.equal(totals.rows.length, 1);
+  assert.equal(totals.rows[0].shift, 'morning');
+
+  const report = readData(context, 'calculateBusinessReport({fromDate:"2026-12-10",toDate:"2026-12-10"})');
+  assert.equal(report.totalMilk, 2);
+  assert.equal(report.morningMilk, 2);
+  assert.equal(report.eveningMilk, 0);
+  assert.equal(report.totalSales, 120);
+  assert.equal(report.outstandingAmount, 120);
+  assert.equal(report.outstandingCustomers, 1);
+  assert.equal(report.collectionPercent, 0);
 });
 
 test('delivery date and shift uniqueness update the existing record instead of duplicating', async () => {
@@ -544,7 +583,7 @@ test('opening a saved date reloads its snapshot and changing status to pending r
     shift: 'morning',
     actualQuantity: '1',
     actualRate: '60',
-    status: 'pending'
+    status: 'delivered'
   });
   vm.runInContext('state.customers[0].quantity = 3; state.customers[0].rate = 70; state.selectedDeliveryCustomerId = "c1"; state.deliveryDate = "2026-11-09"; state.deliveryShift = "morning"', context);
   let html = readData(context, 'renderDeliveryPage()');
@@ -704,7 +743,7 @@ test('business report applies customer, area, shift, and date filters to existin
   assert.equal(report.totalSales, 100);
   assert.equal(report.totalReceived, 40);
   assert.equal(report.totalAdvance, 25);
-  assert.equal(report.currentOutstanding, 55);
+  assert.equal(report.currentOutstanding, 35);
   assert.equal(report.totalPotentialService, 3);
   assert.equal(report.actualServiceCount, 1);
   assert.equal(report.customerSkipCount, 1);
